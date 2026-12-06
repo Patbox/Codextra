@@ -44,4 +44,4 @@ rootProject.name = "codextra"
 
 include(":xplat")
 include(":fabric")
-include(":neoforge")
+//include(":neoforge")

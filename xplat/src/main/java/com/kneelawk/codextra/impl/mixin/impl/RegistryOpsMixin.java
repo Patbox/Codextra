@@ -27,6 +27,8 @@ package com.kneelawk.codextra.impl.mixin.impl;
 
 import java.util.Objects;
 
+import net.minecraft.core.HolderGetter;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -47,8 +49,7 @@ public class RegistryOpsMixin implements CodextraAttachmentManagerHolder {
     private AttachmentManagerImpl codextra_attachmentManager;
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void codextra_onCreate(DynamicOps<?> delegate, RegistryOps.RegistryInfoLookup lookupProvider,
-                                   CallbackInfo ci) {
+    private void codextra_onCreate(DynamicOps delegate, HolderGetter.Provider getterProvider, CallbackInfo ci) {
         AttachmentManagerImpl manager = CodextraImpl.getAttachmentManager(delegate);
         codextra_attachmentManager = Objects.requireNonNullElseGet(manager, AttachmentManagerImpl::new);
     }
